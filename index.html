@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braden Smith - NCAA Assist Record Tracker</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#B1810B',secondary:'#000000'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        body { font-family: 'Inter', sans-serif; }
+        .hero-bg { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #B1810B 100%); }
+        .widget-card { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.95); }
+        .animate-pulse-slow { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .court-line { background: repeating-linear-gradient(90deg, #B1810B 0, #B1810B 2px, transparent 2px, transparent 10px); }
+        .player-marker { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .assist-counter { font-variant-numeric: tabular-nums; }
+        .glass-effect { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <div class="min-h-screen">
+        <header class="hero-bg relative min-h-screen flex items-center">
+            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="flex-1 max-w-2xl">
+                        <div class="widget-card rounded-2xl p-8 shadow-2xl">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                                    <i class="ri-basketball-line text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h1 class="text-2xl font-bold text-gray-900">NCAA Assist Record Tracker</h1>
+                                    <p class="text-gray-600">Live tracking for Braden Smith</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                                <div class="text-center mb-4">
+                                    <div class="text-4xl font-bold text-primary assist-counter" id="currentAssists">758</div>
+                                    <div class="text-gray-600 font-medium">Current Assists</div>
+                                </div>
+                                <div class="text-center text-sm text-gray-500 mb-4">
+                                    <span id="assistsToRecord">318</span> assists to break Bobby Hurley's record (1,076)
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                                    <div class="bg-primary h-3 rounded-full transition-all duration-300" style="width: 70.4%" id="progressBar"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 mb-6">
+                                <button id="addAssistBtn" class="flex-1 bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-6 !rounded-button whitespace-nowrap transition-all duration-200 transform hover:scale-105">
+                                    <i class="ri-add-line mr-2"></i>Add Assist
+                                </button>
+                                <button id="undoBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 !rounded-button whitespace-nowrap transition-all duration-200 disabled:opacity-50" disabled>
+                                    <i class="ri-arrow-go-back-line mr-2"></i>Undo
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow"></div>
+                                    <span>Live Updates</span>
+                                </div>
+                                <div id="lastUpdate">Updated just now</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 flex justify-center lg:justify-end">
+                        <div class="relative">
+                            <div class="w-80 h-96 lg:w-96 lg:h-[500px] bg-gradient-to-br from-primary/20 to-transparent rounded-2xl overflow-hidden">
+                                <img src="https://readdy.ai/api/search-image?query=professional%20basketball%20player%20wearing%20black%20Purdue%20jersey%20number%203%20in%20dynamic%20action%20pose%20dribbling%20basketball%2C%20athletic%20lighting%20with%20gold%20and%20black%20background%20elements%2C%20modern%20sports%20photography%20style&width=400&height=500&seq=braden001&orientation=portrait" 
+                                     alt="Braden Smith" 
+                                     class="w-full h-full object-cover object-top">
+                            </div>
+                            <div class="absolute -bottom-4 -left-4 glass-effect rounded-xl p-4">
+                                <div class="text-center">
+                                    <div class="font-bold text-lg">Braden Smith</div>
+                                    <div class="text-sm opacity-80">Purdue #3</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="py-16 bg-gray-50 text-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">NCAA Career Assist Leaders</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Track Braden Smith's journey to the top of the all-time NCAA assist leaderboard. Watch his position update in real-time as he climbs toward basketball history.</p>
+                </div>
+
+                <div class="relative">
+                    <div class="court-line h-1 mb-8"></div>
+                    
+                    <div class="grid gap-6 md:gap-4" id="leaderboard">
+                        <div class="flex items-center justify-between bg-white rounded-xl p-4 shadow-sm border-l-4 border-yellow-500">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                                <div>
+                                    <div class="font-semibold">Bobby Hurley</div>
+                                    <div class="text-sm text-gray-500">Duke (1989-1993)</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-yellow-600">1,076</div>
+                                <div class="text-sm text-gray-500">assists</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white rounded-xl p-4 shadow-sm border-l-4 border-gray-400">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gray-400 rounded-full flex items-center justify-center text-white font-bold">2</div>
+                                <div>
+                                    <div class="font-semibold">Chris Corchiani</div>
+                                    <div class="text-sm text-gray-500">NC State (1987-1991)</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-gray-600">1,038</div>
+                                <div class="text-sm text-gray-500">assists</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white rounded-xl p-4 shadow-sm border-l-4 border-orange-500">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold">3</div>
+                                <div>
+                                    <div class="font-semibold">Ed Cota</div>
+                                    <div class="text-sm text-gray-500">North Carolina (1996-2000)</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-orange-600">1,030</div>
+                                <div class="text-sm text-gray-500">assists</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white rounded-xl p-4 shadow-sm border-l-4 border-blue-500">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">4</div>
+                                <div>
+                                    <div class="font-semibold">Jason Brickman</div>
+                                    <div class="text-sm text-gray-500">LIU Brooklyn (2010-2014)</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-blue-600">1,007</div>
+                                <div class="text-sm text-gray-500">assists</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white rounded-xl p-4 shadow-sm border-l-4 border-purple-500">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">5</div>
+                                <div>
+                                    <div class="font-semibold">Keith Jennings</div>
+                                    <div class="text-sm text-gray-500">East Tennessee State (1987-1991)</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-purple-600">983</div>
+                                <div class="text-sm text-gray-500">assists</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-primary/10 rounded-xl p-4 shadow-sm border-l-4 border-primary player-marker" id="bradenPosition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">11</div>
+                                <div>
+                                    <div class="font-semibold text-primary">Braden Smith</div>
+                                    <div class="text-sm text-gray-500">Purdue (2022-Present)</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-primary assist-counter" id="leaderboardAssists">758</div>
+                                <div class="text-sm text-gray-500">assists</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-gray-900 text-white py-8">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                            <i class="ri-basketball-fill text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-['Pacifico'] text-xl text-primary">Boiler Sports</div>
+                            <div class="text-sm text-gray-400">NCAA Assist Tracker</div>
+                        </div>
+                    </div>
+                    
+                    <nav class="flex items-center gap-8">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">HOME</a>
+                        <div class="relative group">
+                            <a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center gap-1">
+                                TEAM <i class="ri-arrow-down-s-line"></i>
+                            </a>
+                        </div>
+                        <div class="relative group">
+                            <a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center gap-1">
+                                MATCHES <i class="ri-arrow-down-s-line"></i>
+                            </a>
+                        </div>
+                        <div class="relative group">
+                            <a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center gap-1">
+                                NEWS <i class="ri-arrow-down-s-line"></i>
+                            </a>
+                        </div>
+                        <div class="relative group">
+                            <a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center gap-1">
+                                FEATURES <i class="ri-arrow-down-s-line"></i>
+                            </a>
+                        </div>
+                        <div class="relative group">
+                            <a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center gap-1">
+                                SHOP <i class="ri-arrow-down-s-line"></i>
+                            </a>
+                        </div>
+                    </nav>
+                    
+                    <div class="flex items-center gap-4">
+                        <button class="w-10 h-10 flex items-center justify-center hover:bg-gray-800 rounded-lg transition-colors">
+                            <i class="ri-share-line"></i>
+                        </button>
+                        <button class="w-10 h-10 flex items-center justify-center hover:bg-gray-800 rounded-lg transition-colors">
+                            <i class="ri-notification-line"></i>
+                        </button>
+                        <button class="w-10 h-10 flex items-center justify-center hover:bg-gray-800 rounded-lg transition-colors">
+                            <i class="ri-search-line"></i>
+                        </button>
+                        <button class="w-10 h-10 flex items-center justify-center hover:bg-gray-800 rounded-lg transition-colors">
+                            <i class="ri-menu-line"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-400 text-sm">
+                    <p>&copy; 2025 Faruque. Real-time NCAA assist tracking for Braden Smith's historic chase.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script id="assistTracker">
+        let currentAssists = 758;
+        let assistHistory = [];
+        const leaderboard = [
+            { name: "Bobby Hurley", assists: 1076 },
+            { name: "Chris Corchiani", assists: 1038 },
+            { name: "Ed Cota", assists: 1030 },
+            { name: "Jason Brickman", assists: 1007 },
+            { name: "Keith Jennings", assists: 983 },
+            { name: "Steve Blake", assists: 972 },
+            { name: "Sherman Douglas", assists: 960 },
+            { name: "Tony Miller", assists: 956 },
+            { name: "Aaron Miles", assists: 954 },
+            { name: "Greg Anthony", assists: 950 }
+        ];
+
+        function updateDisplay() {
+            document.getElementById('currentAssists').textContent = currentAssists;
+            document.getElementById('leaderboardAssists').textContent = currentAssists;
+            
+            const assistsToRecord = 1076 - currentAssists;
+            document.getElementById('assistsToRecord').textContent = assistsToRecord;
+            
+            const progressPercent = (currentAssists / 1076) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+            
+            document.getElementById('lastUpdate').textContent = 'Updated just now';
+            
+            const undoBtn = document.getElementById('undoBtn');
+            undoBtn.disabled = assistHistory.length === 0;
+        }
+
+        function addAssist() {
+            assistHistory.push(currentAssists);
+            currentAssists++;
+            
+            const button = document.getElementById('addAssistBtn');
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 150);
+            }, 100);
+            
+            updateDisplay();
+        }
+
+        function undoAssist() {
+            if (assistHistory.length > 0) {
+                currentAssists = assistHistory.pop();
+                updateDisplay();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('addAssistBtn').addEventListener('click', addAssist);
+            document.getElementById('undoBtn').addEventListener('click', undoAssist);
+            updateDisplay();
+        });
+    </script>
+
+    <script id="realTimeUpdates">
+        document.addEventListener('DOMContentLoaded', function() {
+            setInterval(() => {
+                const lastUpdateElement = document.getElementById('lastUpdate');
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                lastUpdateElement.textContent = `Last sync: ${timeString}`;
+            }, 30000);
+        });
+    </script>
+
+    <script id="animationOptimization">
+        document.addEventListener('DOMContentLoaded', function() {
+            const playerMarker = document.getElementById('bradenPosition');
+            
+            function animatePositionChange() {
+                playerMarker.style.transform = 'translateX(-10px)';
+                setTimeout(() => {
+                    playerMarker.style.transform = 'translateX(0)';
+                }, 150);
+            }
+            
+            const addBtn = document.getElementById('addAssistBtn');
+            const originalClick = addBtn.onclick;
+            
+            addBtn.addEventListener('click', function() {
+                setTimeout(animatePositionChange, 200);
+            });
+        });
+    </script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = 'Q7e0W-mVrq5M8tKd62lClQ';
+    window.host = 'readdy.ai';
+</script>
+</body>
+</html>
